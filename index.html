@@ -151,6 +151,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer nav a{display:flex;al
 <section class="next" id="next"><div class="wrap">
   <div class="lead"><h2>Be first for the next one.</h2><p>Something new is being worked on. Leave your email and you will hear when it is ready and exactly where to buy it.</p></div>
   <form id="f" novalidate>
+    <input type="hidden" name="_subject" value="Stupor next drop sign up"><input type="hidden" name="_template" value="table">
     <div><label for="name">First name (optional)</label><input id="name" name="name" type="text" autocomplete="given-name"></div>
     <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
     <fieldset><legend>Where do you like to shop?</legend><div class="picks">
@@ -168,8 +169,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer nav a{display:flex;al
 <footer><div class="wrap"><span class="mark" style="color:var(--paper)">STUPOR</span><nav><a href="https://www.ebay.com/itm/267882638375">eBay</a><a href="https://www.instagram.com/5tup0r/">Instagram</a><a href="https://www.tiktok.com/@stupor31">TikTok</a></nav></div></footer>
 
 <script>{
-// Paste the form service address here when the page goes live. Empty means preview.
-const FORM_URL='';
+const FORM_URL='https://formsubmit.co/ajax/84e0f39724ac9a67eff226851ef3da5c';
 const $=i=>document.getElementById(i);
 $('sizes').innerHTML=[['S','39 in','26 in','24.5 in'],['M','41 in','26.5 in','25.5 in'],['L','43 in','27.5 in','26.5 in'],['XL','45 in','28.5 in','27.5 in']].map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
 // The light: follows a pointer; until then it drifts slowly across the logo.
@@ -185,7 +185,7 @@ $('f').addEventListener('submit',async e=>{
   if(!email.checkValidity()){m.textContent='Enter an email address like name@example.com.';email.focus();return}
   if(!FORM_URL){m.textContent='Sign ups are not open just yet, so nothing was saved. Follow Stupor on Instagram for now.';return}
   $('go').disabled=true;m.textContent='Sending';
-  try{const r=await fetch(FORM_URL,{method:'POST',headers:{Accept:'application/json'},body:new FormData(e.target)});if(!r.ok)throw 0;e.target.reset();m.textContent='You are on the list.'}
+  try{const r=await fetch(FORM_URL,{method:'POST',headers:{Accept:'application/json'},body:new FormData(e.target)});const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;e.target.reset();m.textContent='You are on the list.'}
   catch{m.textContent='That did not go through. Check your connection and try again.'}
   $('go').disabled=false;
 });
